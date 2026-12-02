@@ -31,9 +31,22 @@ My portfolio is a forensics lab. A UV lamp follows your cursor and reveals hidde
 
 **Towards Intelligent Ransomware Defence.** A systematic review of machine learning and deep learning ransomware detection across four years of literature, with Prof. Merry KP. Accepted and presented at IJCACI 2026 in July, and validated in FlareVM and REMnux. It found a gap between detection accuracy and forensic recoverability.
 
-**RansomGuard.** A solo project that closes that gap. It detects ransomware behaviour and collects forensic evidence at the moment it fires: affected files, process tree, network state and a timestamped evidence chain. Architecture phase. Python, watchdog, psutil, scikit-learn, SQLite, Streamlit.
+**[RansomGuard](https://github.com/Raavi29/RansomGuard).** A solo project that closes that gap. It detects ransomware behaviour and collects forensic evidence at the moment it fires: affected files, process tree, network state and a timestamped evidence chain. Detection engine and evidence packaging are in the repo, with SHA-256 integrity manifests. Python, watchdog, psutil, scikit-learn, SQLite, Streamlit.
 
 **TrusToken and Rowhammer.** Attack and analysis work on a cryptographic USB token built by C-DAC Noida and IIT Bhilai, and a Rowhammer attack in a simulated environment. Both stay private.
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
+## Featured repositories
+
+| Repository | What it is |
+|---|---|
+| [RansomGuard](https://github.com/Raavi29/RansomGuard) | Behavioural ransomware detection on Linux that packages tamper-evident forensic evidence the moment it fires |
+| [Network-Intrusion-Detection-System](https://github.com/Raavi29/Network-Intrusion-Detection-System) | Flow-based IDS: scapy capture or PCAP replay, Isolation Forest scoring, Streamlit dashboard, with honest results on CIC-IDS2017 |
+| [SIH-2025](https://github.com/Raavi29/SIH-2025) | GreenLight: YOLOv5 vehicle detection on the IDD dataset driving adaptive traffic signals, Smart India Hackathon 2025 finalist |
+| [saheli](https://github.com/Raavi29/saheli) | Full-stack labour marketplace for homebound women: React, Node.js, SQLite, Leaflet maps, voice input |
+| [One-True-Friend](https://github.com/Raavi29/One-True-Friend) | Six-agent inclusive hiring pipeline with a bias audit, on SAP CAP and Fiori |
+| [raavi29.github.io](https://github.com/Raavi29/Raavi29.github.io) | The forensics-lab portfolio site |
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
