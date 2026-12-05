@@ -48,6 +48,13 @@ My portfolio is a forensics lab. A UV lamp follows your cursor and reveals hidde
 | [One-True-Friend](https://github.com/Raavi29/One-True-Friend) | Six-agent inclusive hiring pipeline with a bias audit, on SAP CAP and Fiori |
 | [raavi29.github.io](https://github.com/Raavi29/Raavi29.github.io) | The forensics-lab portfolio site |
 
+### HCLTech Cyber Security projects
+
+Lab projects from my HCLTech specialisation, one repo each, each with a forensics angle.
+
+- [ACL network segmentation](https://github.com/Raavi29/hcl-04-acl-network-segmentation) (Cisco Packet Tracer). An extended ACL blocks HTTPS from one host to a server while everything else keeps working, with hit counters as proof.
+- More in progress, starting with a Windows host-compromise investigation.
+
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
 ## Open source
