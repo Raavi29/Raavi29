@@ -53,6 +53,7 @@ My portfolio is a forensics lab. A UV lamp follows your cursor and reveals hidde
 Lab projects from my HCLTech specialisation, one repo each, each with a forensics angle.
 
 - [ACL network segmentation](https://github.com/Raavi29/hcl-04-acl-network-segmentation) (Cisco Packet Tracer). An extended ACL blocks HTTPS from one host to a server while everything else keeps working, with hit counters as proof.
+- [Local website vulnerability scan](https://github.com/Raavi29/dvwa-owasp-zap-vulnerability-scan) (OWASP ZAP, DVWA). A logged-in ZAP scan of a local DVWA lab, with 8 High alert types including SQL injection, XSS and command injection, plus triage and remediation notes.
 - More in progress, starting with a Windows host-compromise investigation.
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
