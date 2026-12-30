@@ -72,6 +72,14 @@ Lab projects from my HCLTech specialisation, one repo each, each with a forensic
 | GreenLight, traffic optimisation tested in SUMO | Smart India Hackathon 2025 national finalist, IIIT Dharwad | Primary presenter |
 | One True Friend, an inclusive workforce intelligence platform | SAP Hackfest North Region 2026, finale round | Team lead |
 
+### Before university
+
+- **Queen's Commonwealth Essay Competition 2023.** Silver Award, Royal Commonwealth Society.
+- **Vidyarthi Vigyan Manthan 2023-24.** First in Moga district in a national science talent search, then the state-level camp exam.
+- **District Children's Science Congress 2021.** First in the senior category, then the 29th state-level congress in Punjab.
+- **Cybrary, 2021.** Short courses in Incident Response and Advanced Forensics, Kali Linux Fundamentals, and Introduction to IT & Cybersecurity.
+- **HelpAge India.** Certificates for social service in 2022 and 2024.
+
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
 ## Toolbench
