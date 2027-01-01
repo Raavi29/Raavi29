@@ -56,6 +56,19 @@ Lab projects from my HCLTech specialisation, one repo each, each with a forensic
 - [Local website vulnerability scan](https://github.com/Raavi29/dvwa-owasp-zap-vulnerability-scan) (OWASP ZAP, DVWA). A logged-in ZAP scan of a local DVWA lab, with 8 High alert types including SQL injection, XSS and command injection, plus triage and remediation notes.
 - More in progress, starting with a Windows host-compromise investigation.
 
+### Course practice
+
+Worked projects from Tutedude courses that I am still studying. Each has its own repo and a plain-language README. This is coursework, not original research.
+
+| Topic | Repositories |
+|---|---|
+| Security | [web-security-labs](https://github.com/Raavi29/web-security-labs) |
+| Web | [workout-buddy](https://github.com/Raavi29/workout-buddy), [php-shop](https://github.com/Raavi29/php-shop), [django-blog-api](https://github.com/Raavi29/django-blog-api), [grocify](https://github.com/Raavi29/grocify) |
+| Blockchain | [blockchain-voting-system](https://github.com/Raavi29/blockchain-voting-system), [recommendation-letter-dapp](https://github.com/Raavi29/recommendation-letter-dapp) |
+| Machine learning | [neural-nets-from-scratch](https://github.com/Raavi29/neural-nets-from-scratch), [machine-learning-practice](https://github.com/Raavi29/machine-learning-practice), [nlp-toolkit](https://github.com/Raavi29/nlp-toolkit), [data-science-case-studies](https://github.com/Raavi29/data-science-case-studies), [offline-rag-summarizer](https://github.com/Raavi29/offline-rag-summarizer) |
+| Data | [pyflow-etl](https://github.com/Raavi29/pyflow-etl), [ecommerce-sql-analytics](https://github.com/Raavi29/ecommerce-sql-analytics), [university-database-design](https://github.com/Raavi29/university-database-design) |
+| Systems | [system-design-demos](https://github.com/Raavi29/system-design-demos), [notes-api-devops](https://github.com/Raavi29/notes-api-devops) |
+
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
 ## Open source
