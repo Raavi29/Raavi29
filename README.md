@@ -1,113 +1,61 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Parneet Kaur. Hardware security and digital forensics." width="100%">
+  <img src="assets/profile-banner.svg" alt="Parneet Kaur. Hardware security and digital forensics." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://raavi29.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-raavi29.github.io-8B5CFF?style=for-the-badge&labelColor=09061A"></a>
-  <a href="https://linkedin.com/in/parneet-kaur-forensics"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-parneet--kaur--forensics-8B5CFF?style=for-the-badge&labelColor=09061A&logo=linkedin&logoColor=FFD23F"></a>
-  <a href="mailto:raavi29706@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-raavi29706%40gmail.com-8B5CFF?style=for-the-badge&labelColor=09061A&logo=gmail&logoColor=FFD23F"></a>
-  <a href="https://leetcode.com/u/Raavi29/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-Raavi29-8B5CFF?style=for-the-badge&labelColor=09061A&logo=leetcode&logoColor=FFD23F"></a>
+  <a href="https://raavi29.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-raavi29.github.io-A184FF?style=flat-square&labelColor=100D22"></a>
+  <a href="https://www.linkedin.com/in/parneet-kaur-forensics"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-parneet--kaur--forensics-A184FF?style=flat-square&labelColor=100D22&logo=linkedin&logoColor=C9B8FF"></a>
+  <a href="mailto:raavi29706@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-raavi29706%40gmail.com-A184FF?style=flat-square&labelColor=100D22&logo=gmail&logoColor=C9B8FF"></a>
 </p>
 
-<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+I'm a second-year B.Tech CSE (Cybersecurity) student at DBS Global University, Dehradun, working on hardware security and digital forensics. I test whether security claims hold up on real hardware and in real incidents, and I write down exactly what the evidence shows, including the tests that failed.
 
-Second-year B.Tech CSE (Cybersecurity) student at DBS Global University, Dehradun. I work on hardware security and digital forensics. Where I want to end up is investigative forensics at an international level.
+I'm looking for a summer 2027 research internship in hardware security, malware analysis or digital forensics.
 
-My portfolio is a forensics lab. A UV lamp follows your cursor and reveals hidden evidence, an evidence board joins my projects with red string, and there is a simulated power-analysis attack you can run with a slider for the number of traces. I am starting to write field notes there too. Go and look: **[raavi29.github.io](https://raavi29.github.io)**
+## Claims I have tested
 
-<p align="center"><img src="assets/stats.svg" alt="62 confirmed findings on one secure element. 11 sequential PIN attempts checked for key destruction. 4 years of ransomware research reviewed. 3 hackathon finales reached." width="100%"></p>
+| The claim | How I tested it | What came out |
+|---|---|---|
+| A wrong PIN destroys one key slot, and the key survives until the slots run out (TROPIC01 secure element) | 11 wrong PINs on the devkit, then the right one, with a USB capture | **Held.** The key came back on the twelfth attempt, as documented |
+| The vendor's host tools behave as documented (TROPIC01) | A 37-test conformance suite, with every failure traced layer by layer | **Failed.** 6 tests failed, traced to 4 defects in lt-util and libtropic v0.3.1, not the chip |
+| An Isolation Forest can spot a denial-of-service flood (my own IDS) | 2.3 million recorded flows from CIC-IDS2017 | **Failed.** It missed all 144,430 DoS Hulk flows. I published the result and added rules that catch it |
+| Sealed evidence cannot be changed without the verifier noticing ([RansomGuard](https://github.com/Raavi29/RansomGuard)) | 13 different kinds of tampering on sealed packages | **Held.** The verifier rejected all 13. My own test, not a proof |
 
-<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+## Selected work
 
-## Chain of custody
+**TROPIC01 secure element analysis.** Research Intern at the de.ci.phe.red Lab, IIT Bhilai, with Dr. Dhiman Saha (June to August 2026). I checked Tropic Square's devkit against its documentation from the USB layer down to key storage: 62 logged findings (most confirm documented behaviour, none is a chip vulnerability), a 37-test conformance suite, and five STM32 bridge firmware functions decompiled in Ghidra and compared with the public source. The code belongs to the lab. [Write-up](https://raavi29.github.io/post.html?p=tropic01-secure-element-analysis)
 
-<p align="center"><img src="assets/bootlog.svg" alt="Timeline of milestones from 2023 to 2027" width="100%"></p>
+**[RansomGuard](https://github.com/Raavi29/RansomGuard).** Ransomware detection on Linux that preserves the evidence. An eBPF sensor names the process behind each file write. On detection it freezes the program, seals what it saw into a hash-chained package that a separate host signs, and only then kills it and restores the files. In a 101-run pilot with synthetic attacks it stopped all 47 attacks and restored every file. A harmless gpg job still raises a false alarm.
 
-<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+**[Paper reproductions](https://github.com/Raavi29/paper-reproductions).** Nine published security papers rebuilt on public data, from EMBER and DeepLog to ASCAD side-channel analysis. Each has a claims table, the result I got, and one test the paper did not run.
 
-## Research
+**[Network intrusion detection](https://github.com/Raavi29/Network-Intrusion-Detection-System).** Per-sender rules beside an Isolation Forest. On CSE-CIC-IDS2018 the rules caught 8 of 9 attacks with no false alarm on 8 ordinary machines. The model alone is weak, and the repository explains why.
 
-**TROPIC01 secure element analysis.** An independent analysis of Tropic Square's development kit at the de.ci.phe.red Lab, IIT Bhilai, under Dr. Dhiman Saha. I read the USB descriptors, tested the SPI protocol against its conformance spec, decompiled the STM32 firmware in Ghidra, and checked that Mac-and-Destroy key destruction holds across 11 sequential PIN attempts. It produced 62 confirmed findings and a conformance test suite. Power analysis with a ChipWhisperer Husky has started. The code is lab-restricted, so there is no public repository.
+**Hospital ransomware recovery.** In December 2026 I worked on the response after ransomware locked a hospital's servers: read-only disk handling, imaging, and recovery of three databases that passed DBCC CHECKDB and RESTORE VERIFYONLY. Nothing was decrypted. [Case notes](https://raavi29.github.io/post.html?p=xret-ransomware-hospital-response)
 
-**Towards Intelligent Ransomware Defence.** A systematic review of machine learning and deep learning ransomware detection across four years of literature, with Prof. Merry KP. Accepted and presented at IJCACI 2026 in July, and validated in FlareVM and REMnux. It found a gap between detection accuracy and forensic recoverability.
+## Experience
 
-**[RansomGuard](https://github.com/Raavi29/RansomGuard).** A solo project that closes that gap. It detects ransomware behaviour and collects forensic evidence at the moment it fires: affected files, process tree, network state and a timestamped evidence chain. Detection engine and evidence packaging are in the repo, with SHA-256 integrity manifests. Python, watchdog, psutil, scikit-learn, SQLite, Streamlit.
+- **Open Source Intern, VLED Lab, IIT Ropar** (June to December 2026), under Prof. Sudarshan Iyengar. Built a detective game that teaches Python's sqlite3 module, [merged](https://github.com/vicharanashala/pybe/pull/193) into the course repository.
+- **Research Intern, Hardware Security, IIT Bhilai** (June to August 2026), under Dr. Dhiman Saha.
+- **Open Source Contributor, OWASP Nettacker** (2026). One merged pull request, #1487: 17 tests with full line coverage of the FTP and FTPS libraries, and a connection-close fix.
+- **Contributor, GirlScript Summer of Code** (2026). **Gemini Student Ambassador, Google** (since November 2026).
 
-**TrusToken and Rowhammer.** Attack and analysis work on a cryptographic USB token built by C-DAC Noida and IIT Bhilai, and a Rowhammer attack in a simulated environment. Both stay private.
-
-<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
-
-## Featured repositories
-
-| Repository | What it is |
-|---|---|
-| [RansomGuard](https://github.com/Raavi29/RansomGuard) | Behavioural ransomware detection on Linux that packages tamper-evident forensic evidence the moment it fires |
-| [Network-Intrusion-Detection-System](https://github.com/Raavi29/Network-Intrusion-Detection-System) | Flow-based IDS: scapy capture or PCAP replay, Isolation Forest scoring, Streamlit dashboard, with honest results on CIC-IDS2017 |
-| [SIH-2025](https://github.com/Raavi29/SIH-2025) | GreenLight: YOLOv5 vehicle detection on the IDD dataset driving adaptive traffic signals, Smart India Hackathon 2025 finalist |
-| [saheli](https://github.com/Raavi29/saheli) | Full-stack labour marketplace for homebound women: React, Node.js, SQLite, Leaflet maps, voice input |
-| [One-True-Friend](https://github.com/Raavi29/One-True-Friend) | Six-agent inclusive hiring pipeline with a bias audit, on SAP CAP and Fiori |
-| [raavi29.github.io](https://github.com/Raavi29/Raavi29.github.io) | The forensics-lab portfolio site |
-
-### HCLTech Cyber Security projects
-
-Lab projects from my HCLTech specialisation, one repo each, each with a forensics angle.
-
-- [ACL network segmentation](https://github.com/Raavi29/hcl-04-acl-network-segmentation) (Cisco Packet Tracer). An extended ACL blocks HTTPS from one host to a server while everything else keeps working, with hit counters as proof.
-- [Local website vulnerability scan](https://github.com/Raavi29/dvwa-owasp-zap-vulnerability-scan) (OWASP ZAP, DVWA). A logged-in ZAP scan of a local DVWA lab, with 8 High alert types including SQL injection, XSS and command injection, plus triage and remediation notes.
-- More in progress, starting with a Windows host-compromise investigation.
-
-### Course practice
-
-Worked projects from Tutedude courses that I am still studying. Each has its own repo and a plain-language README. This is coursework, not original research.
-
-| Topic | Repositories |
-|---|---|
-| Security | [web-security-labs](https://github.com/Raavi29/web-security-labs) |
-| Web | [workout-buddy](https://github.com/Raavi29/workout-buddy), [php-shop](https://github.com/Raavi29/php-shop), [django-blog-api](https://github.com/Raavi29/django-blog-api), [grocify](https://github.com/Raavi29/grocify) |
-| Blockchain | [blockchain-voting-system](https://github.com/Raavi29/blockchain-voting-system), [recommendation-letter-dapp](https://github.com/Raavi29/recommendation-letter-dapp) |
-| Machine learning | [neural-nets-from-scratch](https://github.com/Raavi29/neural-nets-from-scratch), [machine-learning-practice](https://github.com/Raavi29/machine-learning-practice), [nlp-toolkit](https://github.com/Raavi29/nlp-toolkit), [data-science-case-studies](https://github.com/Raavi29/data-science-case-studies), [offline-rag-summarizer](https://github.com/Raavi29/offline-rag-summarizer) |
-| Data | [pyflow-etl](https://github.com/Raavi29/pyflow-etl), [ecommerce-sql-analytics](https://github.com/Raavi29/ecommerce-sql-analytics), [university-database-design](https://github.com/Raavi29/university-database-design) |
-| Systems | [system-design-demos](https://github.com/Raavi29/system-design-demos), [notes-api-devops](https://github.com/Raavi29/notes-api-devops) |
-
-<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
-
-## Open source
-
-- **OWASP Nettacker.** One merged pull request. I researched CVE-2025-32756, an existing critical remote code execution flaw in Fortinet FortiVoice, to improve the scanner's detection modules. I applied to GSoC 2026, was not selected, and kept contributing.
-- **VLED Lab, IIT Ropar.** Open Source Intern under Prof. Sudarshan Iyengar, with commits on a live public repository. It runs to the end of December 2026.
-- **GirlScript Summer of Code.** Contributor.
-
-## Competitions
+## Team projects
 
 | Project | Result | My part |
 |---|---|---|
-| Saheli, a WhatsApp-first labour marketplace for homebound women | CII Yi Yuva National Grand Finale 2026 | Team lead |
-| GreenLight, traffic optimisation tested in SUMO | Smart India Hackathon 2025 national finalist, IIIT Dharwad | Primary presenter |
-| One True Friend, an inclusive workforce intelligence platform | SAP Hackfest North Region 2026, finale round | Team lead |
+| [GreenLight](https://github.com/Raavi29/SIH-2025), adaptive traffic signals tested in SUMO | Smart India Hackathon 2025, national finalist | React dashboard, simulations, presented to the jury |
+| [One True Friend](https://github.com/Raavi29/One-True-Friend), skills-based job matching with a bias check, on SAP CAP and Fiori | SAP HackFest 2026, North region grand finalist | Team lead |
+| [Saheli](https://github.com/Raavi29/saheli), factory work and deliveries for women who work from home | CII Young Indians hackathon 2026, finalist | Team lead, team of five |
+| [CyberShield](https://github.com/Raavi29/cybershield), campus security incident reporting in Java | Advance Java course project | Team of three |
 
-### Before university
+Labs: [an authenticated OWASP ZAP scan of DVWA](https://github.com/Raavi29/dvwa-owasp-zap-vulnerability-scan) and [ACL network segmentation in Packet Tracer](https://github.com/Raavi29/hcl-04-acl-network-segmentation), both from my HCLTech Cyber Security specialisation.
 
-- **Queen's Commonwealth Essay Competition 2023.** Silver Award, Royal Commonwealth Society.
-- **Vidyarthi Vigyan Manthan 2023-24.** First in Moga district in a national science talent search, then the state-level camp exam.
-- **District Children's Science Congress 2021.** First in the senior category, then the 29th state-level congress in Punjab.
-- **Cybrary, 2021.** Short courses in Incident Response and Advanced Forensics, Kali Linux Fundamentals, and Introduction to IT & Cybersecurity.
-- **HelpAge India.** Certificates for social service in 2022 and 2024.
+## Writing
 
-<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+- *Towards Intelligent Ransomware Defence: A Computational-Intelligence-Driven Thematic Review of Detection, Forensics, and Recovery.* First author, with Prof. Merry KP. Accepted and presented at IJCACI 2026, in press with Springer.
+- Field notes on my projects and labs at [raavi29.github.io](https://raavi29.github.io/#writing).
 
-## Toolbench
+## Tools
 
-![Python](https://img.shields.io/badge/Python-130F26?style=flat-square&logo=python&logoColor=C9B2FF)
-![C](https://img.shields.io/badge/C-130F26?style=flat-square&logo=c&logoColor=C9B2FF)
-![C++](https://img.shields.io/badge/C++-130F26?style=flat-square&logo=cplusplus&logoColor=C9B2FF)
-![Java](https://img.shields.io/badge/Java-130F26?style=flat-square&logo=openjdk&logoColor=C9B2FF)
-![JavaScript](https://img.shields.io/badge/JavaScript-130F26?style=flat-square&logo=javascript&logoColor=C9B2FF)
-![Linux](https://img.shields.io/badge/Linux-130F26?style=flat-square&logo=linux&logoColor=C9B2FF)
-![Git](https://img.shields.io/badge/Git-130F26?style=flat-square&logo=git&logoColor=C9B2FF)
-![Wireshark](https://img.shields.io/badge/Wireshark-130F26?style=flat-square&logo=wireshark&logoColor=C9B2FF)
-
-Hardware: ChipWhisperer Husky, PhyWhisperer USB, SPI analysis, USB forensics. Reverse engineering: Ghidra. Forensics and malware: FlareVM and REMnux in a host-only home lab, Nmap. Web: React and Node.js.
-
-I am looking for a research placement in summer 2027 and for collaborations in hardware security and digital forensics.
-
-<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+Ghidra, Wireshark and usbmon, ChipWhisperer, OpenSSL. Disk imaging with ddrescue and Sleuth Kit, FlareVM, REMnux, Splunk. eBPF with bpftrace, scapy, scikit-learn, Nmap, OWASP ZAP. Python, C, C++, Java, JavaScript and SQL on Linux.
